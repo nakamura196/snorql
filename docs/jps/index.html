@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snorql: Japan Search SPARQL Explorer</title>
+
+    <!-- Google Fonts: Inter (body) + JetBrains Mono (code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- All styles in one file -->
+    <link rel="stylesheet" href="../css/snorql-modern.css" />
+
+    <!-- Application scripts -->
+    <script src="../js/sparql.js"></script>
+    <script src="namespaces.js"></script>
+    <script src="snorql_def.js"></script>
+    <script src="snorql_examples.js"></script>
+    <script src="../js/snorql.js"></script>
+    <script src="../js/snorql_ldb.js"></script>
+    <script src="../js/util.js"></script>
+
+    <!-- Leaflet (external, unchanged) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.4.0/dist/leaflet.css"
+   integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
+   crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.4.0/dist/leaflet.js"
+   integrity="sha512-QVftwZFqvtRNi0ZyCtsznlKSWOStnDORoefr1enyq5mVL4tmKB3S/EnC3rRJcxCPavG10IcrVGSmPh6Qw5lwrg=="
+   crossorigin=""></script>
+  </head>
+
+  <body class="snorql" onload="snorql.start()">
+
+    <div class="accent-bar"></div>
+
+    <header>
+      <h1 id="title">
+        <span class="brand">Snorql</span><span class="brand-sub">: A SPARQL Explorer</span>
+      </h1>
+    </header>
+
+    <section id="ressection">
+      <div id="result"><span></span></div>
+    </section>
+
+    <section id="qsection">
+      <div class="qheader">
+        <h2>SPARQL query:</h2>
+      </div>
+      <div class="qbody">
+        <div id="prefixestext"></div>
+        <form id="queryform" action="#" method="get"><div>
+          <input type="hidden" name="query" value="" id="query" />
+          <input type="hidden" name="output" value="" id="actualoutput" disabled="disabled" />
+        </div></form>
+        <div>
+          <textarea name="query" id="querytext"></textarea>
+          <div class="qcontrols">
+            <label for="selectoutput">Results:</label>
+            <select id="selectoutput">
+              <option selected="selected" value="browse">Browse</option>
+              <option value="json">as JSON</option>
+              <option value="xml">as XML</option>
+            </select>
+            <input type="button" value="Go!" onclick="snorql.submitQuery()" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div>
+      <!-- CodeMirror from CDN -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.css"/>
+      <style>
+        .CodeMirror {
+          border: 1px solid #e2e8f0;
+          border-top: none;
+          border-radius: 0 0 0.75rem 0.75rem;
+          height: 300px;
+          font-family: 'JetBrains Mono', ui-monospace, monospace;
+          font-size: 0.9375rem;
+          margin: 0 0.75rem;
+          box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+        @media (min-width: 640px) {
+          .CodeMirror { margin: 0 1.5rem; }
+        }
+      </style>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/addon/edit/matchbrackets.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/sparql/sparql.min.js"></script>
+      <script>
+        var CMEditor = CodeMirror.fromTextArea(document.getElementById("querytext"), {
+          mode: "application/sparql-query",
+          tabMode: "indent",
+          matchBrackets: true,
+          lineWrapping: true
+        });
+      </script>
+    </div>
+
+    <footer>
+      <a href="./">Snorql</a>
+      <span> for </span>
+      <a id="poweredby" href="#">Japan Search</a>
+    </footer>
+
+  </body>
+</html>

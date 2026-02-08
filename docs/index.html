@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snorql: A SPARQL Explorer</title>
+
+    <!-- Google Fonts: Inter (body) + JetBrains Mono (code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- All styles in one file -->
+    <link rel="stylesheet" href="css/snorql-modern.css" />
+
+    <style>
+      .landing-main {
+        flex: 1;
+        max-width: 52rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .landing-intro {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .landing-intro p {
+        color: #64748b;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        margin: 0.5rem 0 0;
+      }
+      .endpoint-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      @media (min-width: 640px) {
+        .endpoint-grid { grid-template-columns: 1fr 1fr; }
+      }
+      .endpoint-card {
+        background: white;
+        border-radius: 0.75rem;
+        border: 1px solid rgb(226 232 240 / 0.7);
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+        padding: 1.25rem 1.5rem;
+        text-decoration: none;
+        color: inherit;
+        transition: box-shadow 0.2s, transform 0.15s;
+        display: block;
+      }
+      .endpoint-card:hover {
+        box-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+        transform: translateY(-1px);
+      }
+      .endpoint-card h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #0f172a;
+        margin: 0 0 0.25rem;
+      }
+      .endpoint-card .ep-type {
+        display: inline-block;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.125rem 0.5rem;
+        border-radius: 9999px;
+        margin-bottom: 0.5rem;
+      }
+      .ep-type.virtuoso { background: #dbeafe; color: #1e40af; }
+      .ep-type.dydra    { background: #fce7f3; color: #9d174d; }
+      .ep-type.fuseki   { background: #d1fae5; color: #065f46; }
+      .ep-type.oracle   { background: #fef3c7; color: #92400e; }
+      .endpoint-card p {
+        font-size: 0.8125rem;
+        color: #64748b;
+        margin: 0;
+        line-height: 1.5;
+      }
+      .endpoint-card .ep-url {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.75rem;
+        color: #94a3b8;
+        margin-top: 0.5rem;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+
+  <body class="snorql">
+
+    <div class="accent-bar"></div>
+
+    <header>
+      <h1 id="title">
+        <span class="brand">Snorql</span><span class="brand-sub">: A SPARQL Explorer</span>
+      </h1>
+    </header>
+
+    <div class="landing-main">
+      <div class="landing-intro">
+        <p>SPARQL endpoint explorer with support for multiple endpoint types.</p>
+        <p>Select an endpoint to start querying.</p>
+      </div>
+
+      <div class="endpoint-grid">
+
+        <a href="jps/" class="endpoint-card">
+          <span class="ep-type virtuoso">Virtuoso</span>
+          <h3>Japan Search</h3>
+          <p>Cultural heritage metadata from Japan's integrated search platform.</p>
+          <div class="ep-url">jpsearch.go.jp/rdf/sparql/</div>
+        </a>
+
+        <a href="dydra/" class="endpoint-card">
+          <span class="ep-type dydra">Dydra</span>
+          <h3>UT Digital Archives HPDB</h3>
+          <p>Historical photo database from the University of Tokyo.</p>
+          <div class="ep-url">dydra.com/ut-digital-archives/hpdb/sparql</div>
+        </a>
+
+        <a href="estat/" class="endpoint-card">
+          <span class="ep-type oracle">Oracle RDF</span>
+          <h3>e-Stat Statistics LOD</h3>
+          <p>Japanese government statistics as Linked Open Data.</p>
+          <div class="ep-url">data.e-stat.go.jp/lod/sparql/alldata/query</div>
+        </a>
+
+        <a href="fuseki/" class="endpoint-card">
+          <span class="ep-type fuseki">Fuseki</span>
+          <h3>Local Fuseki (Test)</h3>
+          <p>Apache Jena Fuseki on localhost for development and testing.</p>
+          <div class="ep-url">localhost:3030/test/sparql</div>
+        </a>
+
+      </div>
+    </div>
+
+    <footer>
+      <a href="./">Snorql</a>
+      <span> &mdash; A SPARQL Explorer</span>
+    </footer>
+
+  </body>
+</html>
