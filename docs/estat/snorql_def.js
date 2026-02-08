@@ -25,7 +25,6 @@ var Snorqldef = {
 
 	home: {
 		endpoint_type: "any",
-		is_virtuoso: "default",	// truthy: send output=json (Oracle RDF returns SPARQL Results JSON)
 		describe_as_select: true,	// Oracle RDF cannot return JSON for DESCRIBE/CONSTRUCT
 
 		submit_selector: "#qsection input[type=button]",

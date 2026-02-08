@@ -27,7 +27,6 @@ var Snorqldef = {
 
 	home: {
 		endpoint_type: "virtuoso",
-		is_virtuoso: "default",
 		describe_as_construct: true,	// JPS Virtuoso errors on DESCRIBE; use CONSTRUCT instead
 
 		submit_selector: "#qsection input[type=button]",

@@ -444,8 +444,9 @@ function Snorql(){
 		//additionally, Snorqldef can have a home object for special treatment
 		if(!(homedef = Snorqldef.home)) return {};
 		//therefore, homedef (=this.home) has all Snorqldef.home properties, plus bellow:
-		if(typeof(homedef.is_virtuoso) === "undefined") homedef.is_virtuoso = homedef.endpoint_type === "virtuoso";	//for Util.queries.preamble 2021-02-09
-		else if(uqparam.dmode === "CBD" && homedef.endpoint_type === "virtuoso") homedef.is_virtuoso = true;	//override "default" (no to use CBD) by url parameter setting. 2022-01-21
+		//derive is_virtuoso from endpoint_type if not explicitly set: fuseki uses Accept header, others use output=json
+		if(typeof(homedef.is_virtuoso) === "undefined") homedef.is_virtuoso = homedef.endpoint_type !== "fuseki" ? "default" : false;
+		if(uqparam.dmode === "CBD" && homedef.endpoint_type === "virtuoso") homedef.is_virtuoso = true;	//override "default" by url parameter setting. 2022-01-21
 		//if(homedef.datauri) homedef.datauri_len = homedef.datauri.length; //not used anywhere
 		//uri patters to decide whether the target is_home_uri
 		if(homedef.datauri_pat) homedef.duri_pat = new RegExp(homedef.datauri_pat);

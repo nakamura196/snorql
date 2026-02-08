@@ -1,12 +1,12 @@
 //snorql.js / snorql_ldb.js custom configuration
-//UT Digital Archives HPDB (Dydra) endpoint
+//Hieratische Paläographie DB (Dydra) endpoint
 var Snorqldef = {
 	//@@overrides Snorql class variables
 	vars: {
 		relpath: "../img/",
 		_endpoint: "https://dydra.com/ut-digital-archives/hpdb/sparql",
 		_poweredByLink: "https://dydra.com/ut-digital-archives/hpdb/",
-		_poweredByLabel: "UT Digital Archives HPDB",
+		_poweredByLabel: "Hieratische Paläographie DB",
 
 		default_query: "SELECT * WHERE {\n\t?s ?p ?o\n}\nLIMIT 100",
 
@@ -23,7 +23,6 @@ var Snorqldef = {
 
 	home: {
 		endpoint_type: "any",
-		is_virtuoso: "default",	// truthy: send output=json (Dydra returns SPARQL Results JSON like Virtuoso)
 
 		submit_selector: "#qsection input[type=button]",
 		submit_label: ["クエリ実行", "Run Query"],

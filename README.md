@@ -32,7 +32,7 @@ SPARQL エンドポイントを手軽に操作できるブラウザベースの�
     │   ├── link.png          # 外部リンクアイコン
     │   └── spinner.gif       # ローディングスピナー
     ├── jps/                  # Japan Search (Virtuoso)
-    ├── dydra/                # UT Digital Archives (Dydra)
+    ├── dydra/                # Hieratische Paläographie DB (Dydra)
     ├── estat/                # e-Stat 統計LOD (Oracle RDF)
     └── fuseki/               # ローカル Fuseki (テスト)
 ```
@@ -76,18 +76,16 @@ Fuseki 起動後、ランディングページから「Local Fuseki (Test)」を
 
 ## エンドポイント設定早見表
 
-各エンドポイント種別の `snorql_def.js` での `home` 設定:
+各エンドポイントの `snorql_def.js` での `home` 設定:
 
-| 種別 | `endpoint_type` | `is_virtuoso` | その他 |
+| エンドポイント | `endpoint_type` | `describe_as_construct` | `describe_as_select` |
 |---|---|---|---|
-| Virtuoso | `"virtuoso"` | `"default"` | `describe_as_construct: true` |
-| Dydra | `"any"` | `"default"` | — |
-| Fuseki | `"fuseki"` | (未設定) | — |
-| Oracle RDF | `"any"` | `"default"` | `describe_as_select: true` |
+| Japan Search (Virtuoso) | `"virtuoso"` | `true` | — |
+| Hieratische Paläographie DB (Dydra) | `"any"` | — | — |
+| e-Stat 統計LOD (Oracle RDF) | `"any"` | — | `true` |
+| ローカル Fuseki | `"fuseki"` | — | — |
 
-- `is_virtuoso: "default"` — `output=json` パラメータを送信（SPARQL Results JSON を返すエンドポイント向け）
-- `describe_as_construct` — DESCRIBE の代わりに CONSTRUCT を使用（Virtuoso の DESCRIBE エラー回避）
-- `describe_as_select` — DESCRIBE/CONSTRUCT の JSON 応答が不可なエンドポイント向け
+`endpoint_type` で JSON 取得方式が自動決定されます: `"fuseki"` は `Accept` ヘッダ、それ以外（`"virtuoso"`, `"any"`）は `output=json` パラメータを使用します。
 
 ## 新しいエンドポイントを追加する
 
@@ -99,7 +97,7 @@ Fuseki 起動後、ランディングページから「Local Fuseki (Test)」を
 2. `snorql_def.js` を編集:
    - `_endpoint` — SPARQL エンドポイント URL
    - `_poweredByLink` / `_poweredByLabel` — フッターのリンク
-   - `endpoint_type` / `is_virtuoso` — 上記早見表を参照
+   - `endpoint_type` — 上記早見表を参照（`"virtuoso"` / `"fuseki"` / `"any"`）
    - `relpath` — `"../img/"` のまま（変更不要）
 
 3. `snorql_examples.js` にサンプルクエリを記述
